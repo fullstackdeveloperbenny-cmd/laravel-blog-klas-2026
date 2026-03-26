@@ -8,10 +8,10 @@
             <ul class="marquee-content-items">
                 @forelse($latestPosts->take(6) as $post)
                     <li>
-                        <a href="#">
-                            <span class="latest-news-time">
-                                {{ optional($post->published_at)->format('H:i') }}
-                            </span>
+                        <a href="{{ route('frontend.posts.show', $post) }}">
+                           <span class="latest-news-time">
+                              {{ optional($post->published_at)->format('H:i') }}
+                           </span>
                             {{ $post->title }}
                         </a>
                     </li>

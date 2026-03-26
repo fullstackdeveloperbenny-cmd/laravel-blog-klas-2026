@@ -26,11 +26,11 @@ class UpdatePostRequest extends FormRequest
         $publishedAt = $this->input('published_at');
 
         $this->merge([
-            'title'        => $title,
-            'slug'         => $slug !== '' ? Str::slug($slug) : Str::slug($title),
+            'title' => $title,
+            'slug' => $slug !== '' ? Str::slug($slug) : Str::slug($title),
             'is_published' => $isPublished,
-            'is_featured'  => $this->boolean('is_featured'),   // ← nieuw
-            'categories'   => $this->input('categories', []),
+            'is_featured' => $this->boolean('is_featured'),   // ← nieuw
+            'categories' => $this->input('categories', []),
             'published_at' => $isPublished
                 ? ($publishedAt ?: now())
                 : null,
@@ -57,10 +57,10 @@ class UpdatePostRequest extends FormRequest
             'is_published' => ['required', 'boolean'],
             'published_at' => ['nullable', 'date'],
 
-            'categories'   => ['nullable', 'array'],
+            'categories' => ['nullable', 'array'],
             'categories.*' => ['integer', Rule::exists('categories', 'id')],
-            'is_featured'  => ['required', 'boolean'],                              // ← nieuw
-            'image'        => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:4096'], // ← was vergeten
+            'is_featured' => ['required', 'boolean'],                              // ← nieuw
+            'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:4096'], // ← was vergeten
         ];
     }
 }

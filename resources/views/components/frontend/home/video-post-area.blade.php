@@ -18,9 +18,9 @@
                             </div>
                         @endif
 
-                        <h5>
-                            <a href="#">{{ $post->title }}</a>
-                        </h5>
+                            <h5>
+                                <a href="{{ route('frontend.posts.show', $post) }}">{{ $post->title }}</a>
+                            </h5>
                     </div>
                 </div>
             @empty

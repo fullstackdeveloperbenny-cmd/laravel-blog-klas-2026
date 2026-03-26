@@ -98,6 +98,10 @@
                                         <a class="nav-link" href="{{ route('about') }}">About</a>
                                     </li>
 
+                                    <li class="nav-item {{ request()->routeIs('frontend.posts.*') ? 'active' : '' }}">
+                                        <a class="nav-link" href="{{ route('frontend.posts.index') }}">Posts</a>
+                                    </li>
+
                                     <li class="nav-item {{ request()->routeIs('contact') ? 'active' : '' }}">
                                         <a class="nav-link" href="{{ route('contact') }}">Contact</a>
                                     </li>
@@ -112,8 +116,12 @@
                                 </ul>
 
                                 <div class="header-search-form mr-auto">
-                                    <form action="#" method="post">
-                                        <input type="search" placeholder="Input your keyword then press enter..." id="search" name="search">
+                                    <form action="{{ route('frontend.posts.index') }}" method="GET">
+                                        <input type="search"
+                                               placeholder="Input your keyword then press enter..."
+                                               id="search"
+                                               name="q"
+                                               value="{{ request('q') }}">
                                     </form>
                                 </div>
 
