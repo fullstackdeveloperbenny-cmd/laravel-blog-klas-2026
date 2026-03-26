@@ -49,6 +49,7 @@ class Post extends Model
      * /backend/posts/mijn-slug
      * in plaats van
      * /backend/posts/1
+     * bbbb
      */
     public function getRouteKeyName(): string
     {
