@@ -19,13 +19,13 @@ Route::view('/contact', 'frontend.contact')->name('contact');
 Route::view('/about', 'frontend.about')->name('about');
 
 // Publieke frontend routes voor posts en categorieën
-Route::get('/posts', [FrontendPostController::class, 'index'])
+Route::get('/posts', (new FrontendPostController)->index(...))
     ->name('frontend.posts.index');
 
-Route::get('/posts/{post:slug}', [FrontendPostController::class, 'show'])
+Route::get('/posts/{post:slug}', (new FrontendPostController)->show(...))
     ->name('frontend.posts.show');
 
-Route::get('/categories/{category:slug}', [FrontendCategoryController::class, 'show'])
+Route::get('/categories/{category:slug}', (new FrontendCategoryController)->show(...))
     ->name('frontend.categories.show');
 // backend dashboard
 Route::get('/backend', function (): Factory|View {
