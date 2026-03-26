@@ -59,8 +59,8 @@ class UpdatePostRequest extends FormRequest
 
             'categories' => ['nullable', 'array'],
             'categories.*' => ['integer', Rule::exists('categories', 'id')],
-            'is_featured' => ['required', 'boolean'],                              // ← nieuw
-            'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:4096'], // ← was vergeten
+            'is_featured' => ['required', 'boolean'],
+            'image' => ['nullable', 'image', 'mimes:jpeg,png,jpg,webp', 'max:5120'],
         ];
     }
 }

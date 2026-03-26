@@ -90,6 +90,7 @@ class PostController extends Controller
      */
     public function store(StorePostRequest $request)
     {
+
         $this->authorize('create', Post::class);
 
         $post = $this->postService->create($request->validated());

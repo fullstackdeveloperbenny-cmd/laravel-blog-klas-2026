@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\ContactController;
 use App\Http\Controllers\Frontend\CategoryController as FrontendCategoryController;
 use App\Http\Controllers\Frontend\HomeController;
 use App\Http\Controllers\Frontend\PostController as FrontendPostController;
@@ -15,9 +16,9 @@ use Illuminate\Support\Facades\Route;
 
 // frontend routes
 Route::get('/', [HomeController::class, 'index'])->name('home');
-Route::get('/contact', [\App\Http\Controllers\ContactController::class, 'create'])
+Route::get('/contact', [ContactController::class, 'create'])
     ->name('contact');
-Route::post('/contact', [\App\Http\Controllers\ContactController::class, 'store'])
+Route::post('/contact', [ContactController::class, 'store'])
     ->name('frontend.contact.store');
 Route::view('/about', 'frontend.about')->name('about');
 
