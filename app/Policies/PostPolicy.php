@@ -17,7 +17,7 @@ class PostPolicy
     public function view(?User $user, Post $post): bool
     {
         // Gasten mogen enkel gepubliceerde posts zien
-        if (! $user) {
+        if (! $user instanceof User) {
             return $post->is_published;
         }
 
@@ -25,6 +25,7 @@ class PostPolicy
         return $user->id === $post->user_id
             || in_array($user->role?->name, ['admin', 'editor'], true);
     }
+
     public function create(User $user): bool
     {
         return in_array($user->role?->name, ['admin', 'editor'], true);

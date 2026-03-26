@@ -1,7 +1,9 @@
 <?php
 
 use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\Frontend\CategoryController as FrontendCategoryController;
 use App\Http\Controllers\Frontend\HomeController;
+use App\Http\Controllers\Frontend\PostController as FrontendPostController;
 use App\Http\Controllers\MediaController;
 use App\Http\Controllers\PostController;
 use App\Http\Controllers\RoleController;
@@ -17,13 +19,13 @@ Route::view('/contact', 'frontend.contact')->name('contact');
 Route::view('/about', 'frontend.about')->name('about');
 
 // Publieke frontend routes voor posts en categorieën
-Route::get('/posts', [PostController::class, 'index'])
+Route::get('/posts', [FrontendPostController::class, 'index'])
     ->name('frontend.posts.index');
 
-Route::get('/posts/{post:slug}', [PostController::class, 'show'])
+Route::get('/posts/{post:slug}', [FrontendPostController::class, 'show'])
     ->name('frontend.posts.show');
 
-Route::get('/categories/{category:slug}', [CategoryController::class, 'show'])
+Route::get('/categories/{category:slug}', [FrontendCategoryController::class, 'show'])
     ->name('frontend.categories.show');
 // backend dashboard
 Route::get('/backend', function (): Factory|View {
