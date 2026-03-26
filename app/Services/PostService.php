@@ -19,12 +19,13 @@ class PostService
         return DB::transaction(function () use ($data) {
 
             $post = Post::create([
-                'user_id' => $data['user_id'] ?? null,
-                'title' => $data['title'],
-                'slug' => $data['slug'],
-                'excerpt' => $data['excerpt'] ?? null,
-                'body' => $data['body'],
+                'user_id'      => $data['user_id'] ?? null,
+                'title'        => $data['title'],
+                'slug'         => $data['slug'],
+                'excerpt'      => $data['excerpt'] ?? null,
+                'body'         => $data['body'],
                 'is_published' => $data['is_published'],
+                'is_featured'  => $data['is_featured'] ?? false,   // ← nieuw
                 'published_at' => $data['published_at'] ?? null,
             ]);
 
@@ -49,12 +50,13 @@ class PostService
         return DB::transaction(function () use ($post, $data): Post {
 
             $post->update([
-                'user_id' => $data['user_id'] ?? null,
-                'title' => $data['title'],
-                'slug' => $data['slug'],
-                'excerpt' => $data['excerpt'] ?? null,
-                'body' => $data['body'],
+                'user_id'      => $data['user_id'] ?? null,
+                'title'        => $data['title'],
+                'slug'         => $data['slug'],
+                'excerpt'      => $data['excerpt'] ?? null,
+                'body'         => $data['body'],
                 'is_published' => $data['is_published'],
+                'is_featured'  => $data['is_featured'] ?? false,   // ← nieuw
                 'published_at' => $data['published_at'] ?? null,
             ]);
 

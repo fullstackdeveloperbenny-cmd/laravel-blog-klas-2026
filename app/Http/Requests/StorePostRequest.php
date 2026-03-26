@@ -33,10 +33,11 @@ class StorePostRequest extends FormRequest
         $publishedAt = $this->input('published_at');
 
         $this->merge([
-            'title' => $title,
-            'slug' => $slug !== '' ? Str::slug($slug) : Str::slug($title),
+            'title'        => $title,
+            'slug'         => $slug !== '' ? Str::slug($slug) : Str::slug($title),
             'is_published' => $isPublished,
-            'categories' => $this->input('categories', []),
+            'is_featured'  => $this->boolean('is_featured'),   // ← nieuw
+            'categories'   => $this->input('categories', []),
             'published_at' => $isPublished
                 ? ($publishedAt ?: now())
                 : null,
@@ -53,6 +54,7 @@ class StorePostRequest extends FormRequest
             'body' => ['required', 'string', 'min:10'],
 
             'is_published' => ['required', 'boolean'],
+            'is_featured'  => ['required', 'boolean'],   // ← nieuw
             'published_at' => ['nullable', 'date'],
 
             'categories' => ['nullable', 'array'],
