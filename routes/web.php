@@ -15,7 +15,10 @@ use Illuminate\Support\Facades\Route;
 
 // frontend routes
 Route::get('/', [HomeController::class, 'index'])->name('home');
-Route::view('/contact', 'frontend.contact')->name('contact');
+Route::get('/contact', [\App\Http\Controllers\ContactController::class, 'create'])
+    ->name('contact');
+Route::post('/contact', [\App\Http\Controllers\ContactController::class, 'store'])
+    ->name('frontend.contact.store');
 Route::view('/about', 'frontend.about')->name('about');
 
 // Publieke frontend routes voor posts en categorieën
