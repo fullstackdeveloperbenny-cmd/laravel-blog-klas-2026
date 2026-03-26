@@ -12,7 +12,7 @@ class CategoryController extends Controller
 {
     public function show(Category $category): View
     {
-        // Eager load de posts van deze categorie — enkel gepubliceerde
+        // Eager load de posts van deze categorie — enkel gepubliceerde !!!
         $posts = $category->posts()
             ->with(['user', 'categories', 'media'])
             ->where('is_published', true)
