@@ -21,11 +21,29 @@
                                 <li>
                                     <div class="single-stock-report">
                                         <div class="stock-values">
-                                            <span>posts</span>
-                                            <span>live</span>
+                                            <span>EUR/USD</span>
+                                            <span>1.0842</span>
                                         </div>
                                         <div class="stock-index plus-index">
-                                            <h4>+1</h4>
+                                            <h4>+0.12%</h4>
+                                        </div>
+                                    </div>
+                                    <div class="single-stock-report">
+                                        <div class="stock-values">
+                                            <span>BTC/USD</span>
+                                            <span>67,420</span>
+                                        </div>
+                                        <div class="stock-index plus-index">
+                                            <h4>+2.4%</h4>
+                                        </div>
+                                    </div>
+                                    <div class="single-stock-report">
+                                        <div class="stock-values">
+                                            <span>AEX</span>
+                                            <span>873.5</span>
+                                        </div>
+                                        <div class="stock-index minus-index">
+                                            <h4>-0.8%</h4>
                                         </div>
                                     </div>
                                 </li>
