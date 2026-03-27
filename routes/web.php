@@ -2,20 +2,37 @@
 
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\ContactController;
+use App\Http\Controllers\Frontend\CategoryController as FrontendCategoryController;
 use App\Http\Controllers\Frontend\HomeController;
+use App\Http\Controllers\Frontend\PostController as FrontendPostController;
 use App\Http\Controllers\MediaController;
 use App\Http\Controllers\PostController;
 use App\Http\Controllers\RoleController;
 use App\Http\Controllers\UserController;
+use Illuminate\Contracts\View\Factory;
+use Illuminate\Contracts\View\View;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Route;
 
 // frontend routes
 Route::get('/', [HomeController::class, 'index'])->name('home');
-Route::view('/contact', 'frontend.contact')->name('contact');
+Route::get('/contact', [ContactController::class, 'create'])
+    ->name('contact');
+Route::post('/contact', [ContactController::class, 'store'])
+    ->name('frontend.contact.store');
 Route::view('/about', 'frontend.about')->name('about');
+
+// Publieke frontend routes voor posts en categorieën
+Route::get('/posts', (new FrontendPostController)->index(...))
+    ->name('frontend.posts.index');
+
+Route::get('/posts/{post:slug}', (new FrontendPostController)->show(...))
+    ->name('frontend.posts.show');
+
+Route::get('/categories/{category:slug}', (new FrontendCategoryController)->show(...))
+    ->name('frontend.categories.show');
 // backend dashboard
-Route::get('/backend', function () {
+Route::get('/backend', function (): Factory|View {
     Gate::authorize('view-backend-dashboard');
 
     return view('backend.dashboard');

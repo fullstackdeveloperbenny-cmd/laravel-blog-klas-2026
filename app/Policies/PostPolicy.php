@@ -14,8 +14,14 @@ class PostPolicy
         return in_array($user->role?->name, ['admin', 'editor', 'user'], true);
     }
 
-    public function view(User $user, Post $post): bool
+    public function view(?User $user, Post $post): bool
     {
+        // Gasten mogen enkel gepubliceerde posts zien
+        if (! $user instanceof User) {
+            return $post->is_published;
+        }
+
+        // Ingelogde gebruikers: eigen posts of admin/editor
         return $user->id === $post->user_id
             || in_array($user->role?->name, ['admin', 'editor'], true);
     }

@@ -9,12 +9,12 @@
             <div class="single-blog-post-content">
                 <div class="tags">
                     @foreach($post->categories->take(4) as $category)
-                        <a href="#">{{ $category->name }}</a>
+                        <a href="{{ route('frontend.categories.show', $category) }}">{{ $category->name }}</a>
                     @endforeach
                 </div>
 
                 <h3>
-                    <a href="#" class="font-pt">{{ $post->title }}</a>
+                    <a href="{{ route('frontend.posts.show', $post) }}" class="font-pt">{{ $post->title }}</a>
                 </h3>
 
                 <div class="date">

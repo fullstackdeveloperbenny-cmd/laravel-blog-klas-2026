@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
@@ -34,6 +36,7 @@ class StorePostRequest extends FormRequest
             'title' => $title,
             'slug' => $slug !== '' ? Str::slug($slug) : Str::slug($title),
             'is_published' => $isPublished,
+            'is_featured' => $this->boolean('is_featured'),   // ← nieuw
             'categories' => $this->input('categories', []),
             'published_at' => $isPublished
                 ? ($publishedAt ?: now())
@@ -51,11 +54,12 @@ class StorePostRequest extends FormRequest
             'body' => ['required', 'string', 'min:10'],
 
             'is_published' => ['required', 'boolean'],
+            'is_featured' => ['required', 'boolean'],   // ← nieuw
             'published_at' => ['nullable', 'date'],
 
             'categories' => ['nullable', 'array'],
             'categories.*' => ['integer', Rule::exists('categories', 'id')],
-            'image' => ['nullable','image','mimes:jpg,jpeg,png,webp','max:4096'],
+            'image' => ['nullable', 'image', 'mimes:jpeg,png,jpg,webp', 'max:5120'],
         ];
     }
 }

@@ -4,12 +4,14 @@ declare(strict_types=1);
 
 namespace App\Providers;
 
+use App\Models\Category;
 use App\Models\User;
 use Carbon\CarbonImmutable;
 use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Validation\Rules\Password;
 
@@ -29,9 +31,17 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         $this->configureDefaults();
-        Gate::define('view-backend-dashboard', function (User $user): bool {
-            return in_array($user->role?->name, ['admin', 'editor'], true);
+        Gate::define('view-backend-dashboard', fn (User $user): bool => in_array($user->role?->name, ['admin', 'editor'], true));
+
+        // Stuur categorieën automatisch naar de frontend header voor het dropdown menu
+        View::composer('components.frontend.header', function ($view): void {
+            $view->with('navCategories', Category::query()
+                ->whereHas('posts', fn ($q) => $q->where('is_published', true))
+                ->orderBy('name')
+                ->get(['id', 'name', 'slug'])
+            );
         });
+
         Paginator::useBootstrapFive();
     }
 

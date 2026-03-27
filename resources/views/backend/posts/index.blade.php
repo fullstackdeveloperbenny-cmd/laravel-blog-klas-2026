@@ -131,6 +131,7 @@
                         <th>Author</th>
                         <th>Categories</th>
                         <th><a class="text-decoration-none" href="{{ $sortUrl('is_published') }}">Status{!! $sortIcon('is_published') !!}</a></th>
+                        <th>Featured</th>
                         <th><a class="text-decoration-none" href="{{ $sortUrl('published_at') }}">Published{!! $sortIcon('published_at') !!}</a></th>
                         <th><a class="text-decoration-none" href="{{ $sortUrl('created_at') }}">Created{!! $sortIcon('created_at') !!}</a></th>
                         <th class="text-end">Actions</th>
@@ -178,6 +179,13 @@
                                     <span class="badge bg-success">published</span>
                                 @else
                                     <span class="badge bg-secondary">draft</span>
+                                @endif
+                            </td>
+                            <td>
+                                @if($post->is_featured)
+                                    <span class="badge bg-warning text-dark">⭐ featured</span>
+                                @else
+                                    <span class="text-muted">—</span>
                                 @endif
                             </td>
 

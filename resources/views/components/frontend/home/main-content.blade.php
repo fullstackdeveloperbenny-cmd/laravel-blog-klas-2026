@@ -18,11 +18,13 @@
                     <div class="gazette-welcome-post">
                         <div class="gazette-post-tag">
                             @foreach($welcomePost->categories->take(1) as $category)
-                                <a href="#">{{ $category->name }}</a>
+                                <a href="{{ route('frontend.categories.show', $category) }}">{{ $category->name }}</a>
                             @endforeach
                         </div>
 
-                        <h2 class="font-pt">{{ $welcomePost->title }}</h2>
+                        <a href="{{ route('frontend.posts.show', $welcomePost) }}">
+                            <h2 class="font-pt">{{ $welcomePost->title }}</h2>
+                        </a>
 
                         <p class="gazette-post-date">
                             {{ optional($welcomePost->published_at)->format('F d, Y') }}
@@ -54,12 +56,12 @@
                                     <div class="todays-post-content">
                                         <div class="gazette-post-tag">
                                             @foreach($post->categories->take(1) as $category)
-                                                <a href="#">{{ $category->name }}</a>
+                                                <a href="{{ route('frontend.categories.show', $category) }}">{{ $category->name }}</a>
                                             @endforeach
                                         </div>
 
                                         <h4>
-                                            <a href="#" class="font-pt mb-2">{{ $post->title }}</a>
+                                            <a href="{{ route('frontend.posts.show', $post) }}" class="font-pt mb-2">{{ $post->title }}</a>
                                         </h4>
 
                                         <span class="gazette-post-date mb-2 d-block">
@@ -87,7 +89,7 @@
 
                                     <div class="todays-post-content">
                                         <h4>
-                                            <a href="#" class="font-pt mb-2">{{ $post->title }}</a>
+                                            <a href="{{ route('frontend.posts.show', $post) }}" class="font-pt mb-2">{{ $post->title }}</a>
                                         </h4>
 
                                         <span class="gazette-post-date mb-2 d-block">
@@ -118,12 +120,12 @@
                                     <div class="single-catagory-post-content">
                                         <div class="gazette-post-tag">
                                             @foreach($post->categories->take(1) as $category)
-                                                <a href="#">{{ $category->name }}</a>
+                                                <a href="{{ route('frontend.categories.show', $category) }}">{{ $category->name }}</a>
                                             @endforeach
                                         </div>
 
                                         <h5>
-                                            <a href="#" class="font-pt">{{ $post->title }}</a>
+                                            <a href="{{ route('frontend.posts.show', $post) }}" class="font-pt">{{ $post->title }}</a>
                                         </h5>
 
                                         <span class="gazette-post-date">
@@ -150,7 +152,7 @@
 
                         @forelse($categories as $category)
                             <div class="single-breaking-news-widget">
-                                <a href="#" class="font-pt">{{ $category->name }}</a>
+                                <a href="{{ route('frontend.categories.show', $category) }}" class="font-pt">{{ $category->name }}</a>
                                 <span>{{ $category->posts_count }} post(s)</span>
                             </div>
                         @empty

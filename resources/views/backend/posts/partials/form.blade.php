@@ -60,6 +60,24 @@
         @enderror
     </div>
 
+    {{-- ========================= FEATURED ========================= --}}
+    <div class="col-12">
+        <div class="form-check">
+            <input
+                class="form-check-input"
+                type="checkbox"
+                name="is_featured"
+                id="is_featured"
+                value="1"
+                @checked((bool) old('is_featured', $post?->is_featured ?? false))
+            >
+            <label class="form-check-label" for="is_featured">
+                <strong>Featured post</strong>
+                <span class="text-muted ms-2 fw-normal">— wordt getoond in de slider op de homepagina</span>
+            </label>
+        </div>
+    </div>
+
     {{-- ========================= STATUS ========================= --}}
     <div class="col-12 col-md-3">
         <label class="form-label">Status</label>

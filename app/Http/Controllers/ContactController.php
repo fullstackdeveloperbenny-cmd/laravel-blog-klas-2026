@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Http\Controllers;
 
 use App\Events\ContactMessageSent;
@@ -21,7 +23,7 @@ class ContactController extends Controller
         ContactMessageSent::dispatch($data);
 
         return redirect()
-            ->route('frontend.contact')
+            ->route('contact')
             ->with('status', 'Bericht succesvol verzonden.');
     }
 }
